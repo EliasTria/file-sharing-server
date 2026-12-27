@@ -268,7 +268,11 @@ async fn download(State(s): Shared, Path(token): Path<String>) -> Result<Respons
     let stream: std::pin::Pin<Box<dyn futures_util::Stream<Item = std::io::Result<axum::body::Bytes>> + Send>> =
         Box::pin(stream);
 
-    let disposition = format!("attachment; filename*=UTF-8''{}", utf8_percent_encode(&name, NON_ALPHANUMERIC));
+    let ascii = name.replace(|c: char| !(c.is_ascii_alphanumeric() || "._-".contains(c)), "_");
+    let disposition = format!(
+        "attachment; filename=\"{ascii}\"; filename*=UTF-8''{}",
+        utf8_percent_encode(&name, NON_ALPHANUMERIC)
+    );
     Ok((
         [
             (header::CONTENT_TYPE, "application/octet-stream".to_owned()),
