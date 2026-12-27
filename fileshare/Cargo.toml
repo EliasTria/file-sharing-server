@@ -1,0 +1,27 @@
+[package]
+name = "fileshare"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+aes-gcm = { version = "0.11.1", features = ["zeroize"] }
+anyhow = "1.0.105"
+async-stream = "0.3.6"
+axum = "0.8.9"
+base64 = "0.23.1"
+futures-util = "0.3.34"
+getrandom = "0.4.4"
+ml-kem = { version = "0.3.8", features = ["getrandom", "zeroize"] }
+percent-encoding = "2.3.2"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.11.3"
+sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "sqlite"] }
+tokio = { version = "1.55.0", features = ["macros", "rt-multi-thread", "fs", "io-util", "net", "signal"] }
+tokio-util = "0.7.20"
+zeroize = "1.9.2"
+
+[dev-dependencies]
+http-body-util = "0.1.5"
+tempfile = "3.27.0"
+tower = { version = "0.5.3", features = ["util"] }
