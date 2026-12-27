@@ -2,6 +2,8 @@
 
 Encrypted file-sharing server in Rust. Upload a file, get a link that expires by time or download count.
 
+All commands run from the project folder: `cd fileshare`
+
 ## Features
 
 - Per-file AES-256-GCM key, wrapped with ML-KEM-768
